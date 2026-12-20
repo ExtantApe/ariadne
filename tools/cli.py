@@ -29,6 +29,7 @@ IN TERMINAL: MOVE THINGS
 IN TERMINAL: EVERYTHING ELSE
   ariadne notes ...                   the same for Apple Notes (ariadne notes --help)
   ariadne doctor [--notes]            what's working and what needs a permission
+  ariadne mcp                         run as an MCP server for Claude and other tools (read and draft only)
   ariadne install                     set up Ariadne and put `ariadne` on your PATH
   ariadne init                        refresh Ariadne's home; your config, map and rules are kept
   ariadne home                        print Ariadne's home folder
@@ -135,6 +136,9 @@ def main():
         print(json.dumps(doctor("--notes" in argv), indent=1, ensure_ascii=False)); return
     elif cmd in ("init", "install"):
         print(json.dumps({"init": init, "install": install}[cmd](), indent=1, ensure_ascii=False)); return
+    elif cmd == "mcp":
+        import mcp
+        mcp.main(); return
     elif cmd == "notes":
         import notes
         notes.main(argv[1:]); return

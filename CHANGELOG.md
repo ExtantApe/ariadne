@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **Use Ariadne with no app open: `ariadne mcp`** (LM-14). An MCP server over stdio, standard library only, that calls the same `ariadne` commands. Read and draft only: count, scan, dupes, where, secrets (names only), plans, show, check, history, doctor, Notes folders and search, and `draft_plan`, which writes a plan with every row unapproved. Approving, moving and undoing stay in the app and the command. Tested: two new tests (the protocol, the tool list has nothing that moves, a drafted plan stays unapproved and moves nothing, bad calls get errors). Not tested: with Claude Desktop, and the Notes tools on a Mac.
 - **Ariadne runs only while it's open** (LM-13, owner's decision of 2026-12-19). The window opens every time you open the app, and a menu bar icon shows while it runs. Closing the window quits it, and it no longer opens at login or reopens itself. Updating removes the old launch agent (`com.ariadne.watchdog`), and it now has a Dock icon like other windowed apps. `open_at_login` in config.json is no longer read. Tested: CI builds the app. Not tested: on a Mac, which needs the owner.
 
 ## 0.4.0

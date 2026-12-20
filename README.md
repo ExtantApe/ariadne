@@ -66,6 +66,8 @@ Ariadne runs only while it's open. Its window opens when you open the app, a men
 
 Sorting Notes also needs Full Disk Access (Setup tab). To use `ariadne` from Terminal, Claude Code or Theseus, click **Install the command** in the Setup tab.
 
+**With no app open.** `ariadne mcp` runs Ariadne as an MCP server, so Claude Code, Claude Desktop or another tool can use it headless. Add it once with `claude mcp add --scope user ariadne -- ~/.local/bin/ariadne mcp`. It can count what's waiting, scan, find duplicates and filed things, list plans and history, run a dry-run check, and draft a plan. It can't approve, move or undo anything: you approve a drafted plan in the app or with `ariadne approve`, and only then does anything move.
+
 ### Updating from 0.3.x
 
 The Mac app has a new identifier, `com.extantape.ariadne`, so macOS treats it as a new app and its permissions start empty. After you update, open **System Settings → Privacy & Security** and grant Ariadne again under **Files and Folders** (Desktop, Documents and Downloads), **Full Disk Access** (for sorting Notes) and **Automation** (Notes). The old Ariadne entries can be removed with the minus button. Your Ariadne folder doesn't move.
