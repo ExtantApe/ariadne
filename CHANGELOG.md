@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- **Ariadne runs only while it's open** (LM-13, owner's decision of 2026-12-19). The window opens every time you open the app, and a menu bar icon shows while it runs. Closing the window quits it, and it no longer opens at login or reopens itself. Updating removes the old launch agent (`com.ariadne.watchdog`), and it now has a Dock icon like other windowed apps. `open_at_login` in config.json is no longer read. Tested: CI builds the app. Not tested: on a Mac, which needs the owner.
+
 ## 0.4.0
 - **The Mac app has a new identifier, so grant its permissions again after updating** (D280, K724). Ariadne now uses `com.extantape.ariadne`, the same family as the ExtantApe organisation, where it was `io.github.mgilardi.ariadne`. macOS ties each permission to that identifier, so the updated app starts with none: grant Files and Folders (Desktop, Documents, Downloads), Full Disk Access (for sorting Notes) and Automation (Notes) again in System Settings > Privacy & Security. Your Ariadne folder is not touched. On first launch the app copies any web view folders from the old identifier and leaves the old ones alone. It has no Keychain items. Signing is unchanged. Plan in `docs/bundle-id-move.md`. Tested: the copy with made-up folders (once only, never overwrites, old data untouched, missing and unreadable sources, links). Not tested: a real build and launch and the permission prompts on a Mac.
 - **Cards have a hairline edge and no shadow** (D231), for a flatter, calmer look. The drag ghost and dialogs, which float above the page, keep theirs.

@@ -17,7 +17,7 @@ Ariadne has a sister app, [Theseus](https://github.com/ExtantApe/theseus), a per
 - **Some things never move.** That's `~/Code`, anything in a git repository, any folder containing one, app-owned folders, your standard folders themselves (Desktop, Documents and so on), anything outside your home folder or an external drive, and Ariadne's own folder. It checks where a path really leads, so `..`, capitalization and symlinks don't get around it, and it checks again right before each move. Your config can add to that list but can't take anything off it.
 
 ## Two ways to use it
-**The Mac app.** It lives in your menu bar and counts what's waiting. You review a plan row by row, tick what moves, and can undo any batch. The tool ships inside it.
+**The Mac app.** While it's open, it counts what's waiting. You review a plan row by row, tick what moves, and can undo any batch. The tool ships inside it.
 
 **The command**, from Terminal or Claude Code:
 
@@ -62,7 +62,7 @@ Ariadne is free. You'd only pay for Claude, and only if you want it suggesting p
 
 Requires macOS 14 or later, on Apple silicon or Intel, and Apple's command line tools (`xcode-select --install`).
 
-Open it once and it lives in your menu bar. After that it opens at login and reopens after a crash, and you don't need Claude or Terminal open. If you quit it from the menu bar, it stays closed until you open it or restart. To turn that off, set `"open_at_login": false` in its config.
+Ariadne runs only while it's open. Its window opens when you open the app, a menu bar icon shows while it runs, and closing the window quits it. Nothing is left running in the background, and it doesn't open at login. You don't need Claude or Terminal open.
 
 Sorting Notes also needs Full Disk Access (Setup tab). To use `ariadne` from Terminal, Claude Code or Theseus, click **Install the command** in the Setup tab.
 
