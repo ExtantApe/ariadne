@@ -672,5 +672,44 @@ class NotesReadOnly(unittest.TestCase):
         self.assertNotRegex(source, r"""(?i)execute\w*\(\s*[rfb]?["']\s*(insert|update|delete|drop|alter|create)\b""")
 
 
+
+class Mcp(Base):
+    """`ariadne mcp`: read and draft only. Nothing it offers can approve, move or undo."""
+
+    def talk(self, *messages):
+        lines = "".join(json.dumps(m) + "\n" for m in messages)
+        p = subprocess.run(["/usr/bin/python3", str(CLI), "mcp"], input=lines, capture_output=True, text=True, env=self.env, timeout=120)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        return {r["id"]: r for r in map(json.loads, p.stdout.splitlines())}
+
+    def call(self, i, tool, **arguments):
+        return {"jsonrpc": "2.0", "id": i, "method": "tools/call", "params": {"name": tool, "arguments": arguments}}
+
+    def test_it_speaks_mcp_and_offers_nothing_that_moves(self):
+        got = self.talk({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {}}},
+                        {"jsonrpc": "2.0", "method": "notifications/initialized"},
+                        {"jsonrpc": "2.0", "id": 2, "method": "tools/list"}, "junk-is-not-json-but-a-string")
+        self.assertEqual(got[1]["result"]["serverInfo"]["name"], "ariadne")
+        names = {t["name"] for t in got[2]["result"]["tools"]}
+        self.assertIn("draft_plan", names)
+        self.assertFalse(names & {"approve", "apply", "undo", "move_row", "prune_empty", "alias", "notes_move", "notes_undo"}, names)
+        self.assertEqual(got[None]["error"]["code"], -32600, "a stray message gets an error, not a crash")
+
+    def test_a_drafted_plan_is_never_approved_and_nothing_moves(self):
+        f = self.file("Downloads/report.pdf")
+        got = self.talk(self.call(1, "count"),
+                        self.call(2, "draft_plan", name="dl", rows=[{"current_path": "~/Downloads/report.pdf", "proposed_path": "~/Documents/report.pdf", "reason": "test"}]),
+                        self.call(3, "apply", plan="x"), self.call(4, "show"), self.call(5, "show", plan="nope.csv", extra=1))
+        self.assertEqual(json.loads(got[1]["result"]["content"][0]["text"])["total"], 1)
+        drafted = json.loads(got[2]["result"]["content"][0]["text"])
+        self.assertEqual((drafted["rows"], drafted["approved"]), (1, 0))
+        rows = list(csv.reader(open(next((self.ws / "plans").glob("*-dl.csv")))))
+        self.assertEqual(rows[1][0], "", "approve stays blank")
+        self.assertTrue(f.exists() and not (self.home / "Documents/report.pdf").exists(), "nothing moved")
+        self.assertIn("No tool", got[3]["error"]["message"])
+        self.assertIn("missing", got[4]["error"]["message"])
+        self.assertIn("unknown", got[5]["error"]["message"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
